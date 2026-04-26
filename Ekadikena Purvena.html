@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedic Math: Ekadhikena Purvena</title>
+    <style>
+        /* Colorful and modern dark theme CSS variables */
+        :root {
+            --primary: #818cf8; 
+            --secondary: #f472b6; 
+            --accent: #fbbf24; 
+            --bg-gradient: linear-gradient(
+                to bottom, 
+                #020617 0%, 
+                #0f172a 50%, 
+                #1e293b 100% 
+            );
+            --card-bg: rgba(30, 41, 59, 0.6); 
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            
+            --prefix-color: #60a5fa; 
+            --suffix-color: #f87171; 
+            --result-color: #4ade80; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            z-index: -1;
+            opacity: 0.3; 
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1; 
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            padding: 40px;
+            margin-bottom: 30px;
+            border-top: 6px solid var(--primary);
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        section#origin { border-top-color: var(--secondary); }
+        section#examples { border-top-color: var(--accent); }
+
+        h1, h2 {
+            margin-top: 0;
+            color: var(--text-main);
+        }
+
+        h1 {
+            font-size: 3.2em;
+            text-align: center;
+            background: -webkit-linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.4em;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* --- NEW GROUP MEMBERS STYLES --- */
+        .group-members {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 0 auto 30px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .group-members h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .group-members ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 20px;
+        }
+
+        .group-members li {
+            font-size: 1.05em;
+            color: var(--text-main);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .group-members li span {
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        /* -------------------------------- */
+
+        .highlight-box {
+            background-color: rgba(255, 255, 255, 0.05); 
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .math-part-prefix { font-weight: bold; color: var(--prefix-color); font-size: 1.2em; }
+        .math-part-suffix { font-weight: bold; color: var(--suffix-color); font-size: 1.2em; }
+        .math-part-result { font-weight: bold; color: var(--result-color); font-size: 1.2em; }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.03); 
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 15px rgba(251, 191, 36, 0.1);
+        }
+
+        .ex-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .ex-step {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            font-size: 1.1em;
+            color: var(--text-main);
+        }
+
+        .ex-final {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--result-color);
+            margin-top: 15px;
+            letter-spacing: -1px;
+        }
+
+        .calculator-ui {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"] {
+            padding: 15px;
+            font-size: 1.2em;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: #020617; 
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #a5b4fc;
+            transform: scale(1.05);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            font-size: 1.2em;
+            display: none;
+            text-align: left;
+            color: var(--text-main);
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <section id="header">
+        <h1>Ekadhikena Purvena</h1>
+        <div class="subtitle">"By one more than the previous one"</div>
+
+        <div class="group-members">
+            <h3>Assignment Submitted By:</h3>
+            <ul>
+                <li><span>F-04</span> Mayur Shahapurkar</li>
+                <li><span>F-05</span> Aashutosh Sharma</li>
+                <li><span>F-07</span> Jashwant Shep</li>
+                <li><span>F-27</span> Vivan Thakur</li>
+                <li><span>F-34</span> Pranjal Varade</li>
+                <li><span>F-56</span> Vedant Kharabe</li>
+            </ul>
+        </div>
+
+        <p>Welcome to the fascinating world of Vedic Mathematics! This web page will teach you an elegant, lightning-fast mental math technique used to find the square of any number that ends in the digit <strong>5</strong>.</p>
+    </section>
+
+    <section id="origin">
+        <h2>📜 Origin & History</h2>
+        <p>Vedic Mathematics is a system of mental calculation developed by <strong>Sri Bharati Krishna Tirthaji</strong> in the early 20th century. He claimed to have derived these methods from the <em>Atharva Veda</em>, an ancient Indian sacred text.</p>
+        <p>The system is based on 16 fundamental word-formulas, known as <em>Sutras</em>. <strong>Ekadhikena Purvena</strong> is one of these primary sutras. In Sanskrit, "Eka" means one, "Adhikena" means more, and "Purvena" means the previous. Together, it forms the rule: <em>"By one more than the previous one."</em></p>
+    </section>
+
+    <section id="explanation">
+        <h2>🧠 How the Magic Works</h2>
+        <p>To square a number ending in 5, we separate the number into two parts: the <strong>prefix</strong> (everything before the 5) and the <strong>suffix</strong> (the 5 itself).</p>
+        
+        <div class="highlight-box">
+            <p><strong>The Rule:</strong></p>
+            <ol>
+                <li>Identify the prefix of the number. Let's color this <span class="math-part-prefix">Blue</span>.</li>
+                <li>Multiply this prefix by the next highest number (prefix + 1).</li>
+                <li>The suffix is always 5. Its square is always <span class="math-part-suffix">25</span>. Let's color the 5 <span class="math-part-suffix">Red</span>.</li>
+                <li>Write the result of Step 2, and simply attach <span class="math-part-suffix">25</span> to the end of it!</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="examples">
+        <h2>🎨 Visual Examples</h2>
+        <p>Let's look at three different numbers to see how visually striking and simple this pattern is.</p>
+
+        <div class="examples-grid">
+            
+            <div class="example-card">
+                <div class="ex-title"><span class="math-part-prefix">3</span><span class="math-part-suffix">5</span>&sup2;</div>
+                <div class="ex-step">
+                    <strong>Step 1:</strong> Prefix is <span class="math-part-prefix">3</span>. Next number is <span class="math-part-prefix">4</span>.
+                </div>
+                <div class="ex-step">
+                    <strong>Step 2:</strong> <span class="math-part-prefix">3</span> &times; <span class="math-part-prefix">4</span> = <span class="math-part-prefix">12</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Step 3:</strong> Suffix is <span class="math-part-suffix">5</span>&sup2; = <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Combine:</strong> <span class="math-part-prefix">12</span> and <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-final">1225</div>
+            </div>
+
+            <div class="example-card">
+                <div class="ex-title"><span class="math-part-prefix">8</span><span class="math-part-suffix">5</span>&sup2;</div>
+                <div class="ex-step">
+                    <strong>Step 1:</strong> Prefix is <span class="math-part-prefix">8</span>. Next number is <span class="math-part-prefix">9</span>.
+                </div>
+                <div class="ex-step">
+                    <strong>Step 2:</strong> <span class="math-part-prefix">8</span> &times; <span class="math-part-prefix">9</span> = <span class="math-part-prefix">72</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Step 3:</strong> Suffix is <span class="math-part-suffix">5</span>&sup2; = <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Combine:</strong> <span class="math-part-prefix">72</span> and <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-final">7225</div>
+            </div>
+
+            <div class="example-card">
+                <div class="ex-title"><span class="math-part-prefix">11</span><span class="math-part-suffix">5</span>&sup2;</div>
+                <div class="ex-step">
+                    <strong>Step 1:</strong> Prefix is <span class="math-part-prefix">11</span>. Next number is <span class="math-part-prefix">12</span>.
+                </div>
+                <div class="ex-step">
+                    <strong>Step 2:</strong> <span class="math-part-prefix">11</span> &times; <span class="math-part-prefix">12</span> = <span class="math-part-prefix">132</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Step 3:</strong> Suffix is <span class="math-part-suffix">5</span>&sup2; = <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-step">
+                    <strong>Combine:</strong> <span class="math-part-prefix">132</span> and <span class="math-part-suffix">25</span>
+                </div>
+                <div class="ex-final">13225</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="calculator">
+        <h2>💻 Try it Yourself!</h2>
+        <div class="calculator-ui">
+            <label for="numInput" style="font-size: 1.2em; font-weight: bold; color: var(--text-main);">Enter a number ending in 5:</label>
+            <div class="input-group">
+                <input type="number" id="numInput" placeholder="e.g., 65" onkeypress="if(event.key === 'Enter') calculateSquare()">
+                <button onclick="calculateSquare()">Calculate</button>
+            </div>
+            
+            <div id="result"></div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function calculateSquare() {
+        const inputStr = document.getElementById('numInput').value;
+        const resultDiv = document.getElementById('result');
+
+        // Show result box
+        resultDiv.style.display = 'block';
+
+        // Validation
+        if (!inputStr || isNaN(inputStr)) {
+            resultDiv.innerHTML = "<span style='color: #fca5a5;'>Please enter a valid number.</span>"; 
+            return;
+        }
+
+        if (!inputStr.endsWith('5')) {
+            resultDiv.innerHTML = "<span style='color: #fbbf24;'><strong>Oops!</strong> To see this specific trick in action, the number must end with the digit 5 (for example: 45, 95, or 205).</span>"; 
+            return;
+        }
+
+        const num = parseInt(inputStr);
+        
+        // Edge case for just '5' or '-5'
+        if (num === 5 || num === -5) {
+            resultDiv.innerHTML = `5 squared is simply <span class="math-part-result">25</span>! Try a number with two or more digits like 25 or 105 to see the actual steps of Ekadhikena Purvena.`;
+            return;
+        }
+
+        // Calculation Logic
+        const absoluteStr = Math.abs(num).toString();
+        const prefixStr = absoluteStr.slice(0, -1); 
+        const prefixNum = parseInt(prefixStr);
+        const nextNum = prefixNum + 1;
+        
+        const firstPart = prefixNum * nextNum;
+        const finalAnswer = `${firstPart}25`;
+
+        // Render visual output
+        let htmlContent = `
+            <div style="text-align: center; font-size: 1.6em; margin-bottom: 20px;">
+                Calculating <span class="math-part-prefix">${prefixNum}</span><span class="math-part-suffix">5</span>&sup2;
+            </div>
+            <ul style="list-style-type: none; padding-left: 0; font-size: 1.1em; color: var(--text-main);">
+                <li style="margin-bottom: 12px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 6px;">👉 <strong>Step 1:</strong> The prefix is <span class="math-part-prefix">${prefixNum}</span>. The next consecutive number is <span class="math-part-prefix">${nextNum}</span>.</li>
+                <li style="margin-bottom: 12px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 6px;">👉 <strong>Step 2:</strong> Multiply them: <span class="math-part-prefix">${prefixNum}</span> &times; <span class="math-part-prefix">${nextNum}</span> = <strong class="math-part-prefix">${firstPart}</strong></li>
+                <li style="margin-bottom: 12px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 6px;">👉 <strong>Step 3:</strong> The square of the suffix is always <strong class="math-part-suffix">25</strong>.</li>
+                <li style="margin-bottom: 12px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 6px;">👉 <strong>Step 4:</strong> Put them together!</li>
+            </ul>
+            <div style="text-align: center; font-size: 2.2em; margin-top: 25px; font-weight: 900; letter-spacing: -1px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                Answer: <span class="math-part-result">${finalAnswer}</span>
+            </div>
+        `;
+
+        resultDiv.innerHTML = htmlContent;
+    }
+</script>
+
+</body>
+</html>
